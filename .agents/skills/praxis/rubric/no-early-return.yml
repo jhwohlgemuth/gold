@@ -1,0 +1,23 @@
+id: no-early-return
+language: rust
+severity: error
+message: Avoid early returns; let the function flow to its tail expression.
+note: Praxis rule PRX-FLOW-01. Restructure with if/else, match or combinators so the result is the body's final expression.
+utils:
+  callable-body:
+    kind: block
+    inside:
+      any: [{ kind: function_item }, { kind: closure_expression }]
+      field: body
+  last-in-body:
+    all:
+      - nthChild: { position: 1, reverse: true }
+      - inside: { matches: callable-body }
+rule:
+  kind: return_expression
+  not:
+    any:
+      - matches: last-in-body
+      - inside: { kind: expression_statement, matches: last-in-body }
+      - matches: in-test
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**']

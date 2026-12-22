@@ -1,0 +1,15 @@
+id: write-set
+language: md
+severity: error
+message: An exact write set names resolved paths or systems, without TBD, unknown, later or globs.
+note: Planning rule PLN-PHASE-04.
+rule:
+  kind: list_item
+  regex: '^-\s+Exact write set:'
+  inside: { matches: phase-section, stopBy: end }
+  all:
+    - inside: { matches: committed-doc, stopBy: end }
+    - any:
+        - regex: '^-\s+Exact write set:\s*$'
+        - regex: '(?i)\b(TBD|unknown|later)\b'
+        - regex: '[*?]'

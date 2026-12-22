@@ -1,0 +1,7 @@
+id: no-bare-unwrap
+valid:
+  - "fn f(x: Option<u8>) -> u8 { x.unwrap_or(0) }"
+  - "#[cfg(test)]\nmod tests {\n    fn g(x: Option<u8>) -> u8 { x.unwrap() }\n}"
+  - "#[test]\nfn test_f() { Some(1).unwrap(); }"
+invalid:
+  - "fn f(x: Option<u8>) -> u8 { x.unwrap() }"

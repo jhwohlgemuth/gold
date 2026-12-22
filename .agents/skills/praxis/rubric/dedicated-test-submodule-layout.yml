@@ -1,0 +1,31 @@
+id: dedicated-test-submodule-layout
+language: rust
+severity: warning
+message: A dedicated test submodule belongs in `<name>/mod.rs` plus `<name>/tests.rs` (or `<name>/tests/mod.rs`), not `<name>.rs`.
+note: "Praxis rule PRX-TEST-02. `$NAME` is the file stem. `mod tests;` in `foo.rs` resolves to `foo/tests.rs` or `foo/tests/mod.rs`. The same declaration in `foo/mod.rs` is the allowed layout."
+rule:
+  kind: mod_item
+  has:
+    field: name
+    regex: '^tests$'
+  follows:
+    kind: attribute_item
+    regex: 'cfg\(test\)'
+    stopBy:
+      not:
+        any:
+          - kind: attribute_item
+          - kind: line_comment
+          - kind: block_comment
+  not:
+    has:
+      field: body
+      kind: declaration_list
+ignores:
+  - '**/mod.rs'
+  - '**/lib.rs'
+  - '**/main.rs'
+  - '**/build.rs'
+  - '**/src/bin/**'
+  - '**/examples/**'
+  - '**/benches/**'

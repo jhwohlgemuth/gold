@@ -1,0 +1,17 @@
+id: required-frontmatter
+language: md
+severity: error
+message: A plan declares title, description, difficulty, impact, package, tags, status and execution.
+note: Planning rule PLN-META-01.
+rule:
+  kind: minus_metadata
+  inside: { matches: plan-doc }
+  any:
+    - not: { regex: '(?m)^title:' }
+    - not: { regex: '(?m)^description:' }
+    - not: { regex: '(?m)^difficulty:' }
+    - not: { regex: '(?m)^impact:' }
+    - not: { regex: '(?m)^package:' }
+    - not: { regex: '(?m)^tags:' }
+    - not: { regex: '(?m)^status:' }
+    - not: { regex: '(?m)^execution:' }

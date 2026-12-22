@@ -1,0 +1,28 @@
+id: prefer-impl-method
+language: rust
+severity: hint
+message: This free function takes a type declared in this file first; consider a method or trait impl on that type.
+note: Praxis rule PRX-SHAPE-01. Report-only candidate; types declared in other files are not seen.
+rule:
+  all:
+    - kind: function_item
+    - not: { inside: { any: [{ kind: impl_item }, { kind: trait_item }], stopBy: end } }
+    - not: { matches: boundary-fn }
+    - not: { matches: in-test }
+    - has:
+        field: parameters
+        has:
+          kind: parameter
+          nthChild: 1
+          has:
+            field: type
+            any:
+              - { kind: type_identifier, pattern: $T }
+              - { kind: reference_type, has: { field: type, kind: type_identifier, pattern: $T } }
+    - inside:
+        kind: source_file
+        stopBy: end
+        has:
+          any: [{ kind: struct_item }, { kind: enum_item }]
+          has: { field: name, pattern: $T }
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**']

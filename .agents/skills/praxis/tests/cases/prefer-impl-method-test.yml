@@ -1,0 +1,10 @@
+id: prefer-impl-method
+valid:
+  - "struct W { s: u8 }\nimpl W { fn size(&self) -> u8 { self.s } }"
+  - "fn len(text: &String) -> usize { text.len() }"
+  - "struct W { s: u8 }\n#[component]\nfn Card(w: W) -> Element { todo!() }"
+  - "struct W { s: u8 }\nimpl W { fn helper(w: &W) -> u8 { w.s } }"
+invalid:
+  - "struct W { s: u8 }\nfn grow(w: &W) -> u8 { w.s }"
+  - "struct W { s: u8 }\nfn grow(w: &mut W) { w.s += 1; }"
+  - "enum M { A }\nfn by(m: M) -> u8 { 0 }"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Praxis"
+  short_description: "Rust rules, review, sorting, rubric checks and commit messages for sustainable scientific software written in Rust"
+  default_prompt: "Use $praxis to run the pre-commit check on my changes."

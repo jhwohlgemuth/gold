@@ -1,0 +1,9 @@
+id: completed-section
+language: md
+severity: error
+message: Remove Completed or Done sections; plans are queues, not ledgers.
+note: Planning rule PLN-PRUNE-02.
+rule:
+  kind: atx_heading
+  regex: '(?i)^#{1,6}\s+(Completed|Done)\b'
+  inside: { matches: plan-doc, stopBy: end }

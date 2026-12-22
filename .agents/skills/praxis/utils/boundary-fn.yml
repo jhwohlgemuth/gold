@@ -1,0 +1,10 @@
+id: boundary-fn
+language: rust
+rule:
+  kind: function_item
+  any:
+    - has: { field: name, regex: '^main$' }
+    - follows:
+        kind: attribute_item
+        regex: '\b(component|wasm_bindgen|tauri::command|test|tokio::test|rstest)\b'
+        stopBy: { not: { any: [{ kind: attribute_item }, { kind: line_comment }, { kind: block_comment }] } }

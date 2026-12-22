@@ -1,0 +1,10 @@
+id: plan-status
+language: md
+severity: error
+message: A plan status is `proposed`, `planned`, `ready`, `blocked`, `waiting-on-validation` or `in-progress`.
+note: Planning rule PLN-STAT-01.
+rule:
+  kind: minus_metadata
+  inside: { matches: plan-doc }
+  regex: '(?m)^status:'
+  not: { regex: '(?m)^status:\s*"?(proposed|planned|ready|blocked|waiting-on-validation|in-progress)"?\s*$' }

@@ -1,0 +1,12 @@
+id: phase-budget
+language: md
+severity: error
+message: A phase budget is positive and at most five active hours.
+note: Planning rule PLN-PHASE-03. The first number in the field is the budget.
+rule:
+  kind: list_item
+  regex: '^-\s+Budget:'
+  inside: { matches: phase-section, stopBy: end }
+  all:
+    - inside: { matches: committed-doc, stopBy: end }
+    - not: { regex: '^-\s+Budget:[^\d\n]*0*(?:[1-4](?:\.\d+)?|5(?:\.0+)?|\.0*[1-9]\d*)(?:[^\d.]|$)' }

@@ -1,0 +1,22 @@
+id: inline-test-module
+language: rust
+severity: hint
+message: Move this inline test body into a dedicated test file and declare `#[cfg(test)] mod tests;` instead.
+note: "Praxis rule PRX-TEST-01. Matches a `#[cfg(test)]` module whose `{ ... }` body holds items. An empty body or a bodiless `mod tests;` is not flagged."
+rule:
+  kind: mod_item
+  follows:
+    kind: attribute_item
+    regex: 'cfg\(test\)'
+    stopBy:
+      not:
+        any:
+          - kind: attribute_item
+          - kind: line_comment
+          - kind: block_comment
+  has:
+    field: body
+    kind: declaration_list
+    has:
+      kind: function_item
+      stopBy: end

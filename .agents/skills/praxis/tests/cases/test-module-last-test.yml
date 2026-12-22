@@ -1,0 +1,6 @@
+id: test-module-last
+valid:
+  - "fn f() {}\n\n#[cfg(test)]\nmod tests;"
+  - "fn f() {}\n#[cfg(test)]\nmod tests;\n// trailing comment"
+invalid:
+  - "#[cfg(test)]\nmod tests;\nfn f() {}"

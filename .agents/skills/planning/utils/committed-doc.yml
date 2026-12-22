@@ -1,0 +1,5 @@
+id: committed-doc
+language: md
+rule:
+  matches: phased-doc
+  not: { matches: proposed-doc }

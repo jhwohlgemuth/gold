@@ -1,0 +1,9 @@
+id: err-arm
+language: rust
+rule:
+  kind: match_arm
+  has:
+    field: pattern
+    any:
+      - has: { kind: tuple_struct_pattern, has: { field: type, regex: '(^|::)Err$' } }
+      - has: { kind: or_pattern, has: { kind: tuple_struct_pattern, has: { field: type, regex: '(^|::)Err$' } } }

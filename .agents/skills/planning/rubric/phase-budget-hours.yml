@@ -1,0 +1,9 @@
+id: phase-budget-hours
+language: md
+severity: error
+message: "Phased plans set `phase_budget_hours: 5`."
+note: Planning rule PLN-META-05.
+rule:
+  kind: minus_metadata
+  inside: { matches: phased-doc }
+  not: { regex: '(?m)^phase_budget_hours:\s*"?5"?\s*$' }

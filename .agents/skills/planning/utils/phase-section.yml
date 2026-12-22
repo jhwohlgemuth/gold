@@ -1,0 +1,12 @@
+id: phase-section
+language: md
+# A `## ID — title` section in, or after, the `# Execution phases` section (later level-one headings may group phases).
+rule:
+  kind: section
+  has: { kind: atx_heading, regex: '^## [A-Z][A-Z0-9]*-\d{2}[A-Z]? [—-] ' }
+  inside:
+    kind: section
+    stopBy: end
+    any:
+      - has: { kind: atx_heading, regex: '^# Execution phases\s*$' }
+      - follows: { kind: section, stopBy: end, has: { kind: atx_heading, regex: '^# Execution phases\s*$' } }

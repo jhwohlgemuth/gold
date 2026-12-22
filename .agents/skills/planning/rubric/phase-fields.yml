@@ -1,0 +1,17 @@
+id: phase-fields
+language: md
+severity: error
+message: A phase of a plan that is not proposed lists Status, Budget, Prerequisites, Exact write set, Primary integration lock, Outcome, Focused validation and Handoff.
+note: Planning rule PLN-PHASE-02. Phases of a proposed plan are optional sketches until promotion.
+rule:
+  matches: phase-section
+  inside: { matches: committed-doc, stopBy: end }
+  any:
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Status:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Budget:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Prerequisites:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Exact write set:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Primary integration lock:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Outcome:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Focused validation:' } }
+    - not: { has: { stopBy: end, kind: list_item, regex: '^-\s+Handoff:' } }

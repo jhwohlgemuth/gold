@@ -1,0 +1,9 @@
+id: dedicated-test-submodule-layout
+valid:
+  - "mod tests;"
+  - "#[cfg(test)]\nmod tests {}"
+  - "#[cfg(test)]\nmod other;\nmod tests;"
+invalid:
+  - "#[cfg(test)]\nmod tests;"
+  - "#[cfg(test)]\npub mod tests;"
+  - "#[cfg(test)]\n#[allow(dead_code)]\n// Dedicated tests.\nmod tests;"

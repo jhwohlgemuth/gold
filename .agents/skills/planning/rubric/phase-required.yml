@@ -1,0 +1,9 @@
+id: phase-required
+language: md
+severity: error
+message: A phased plan that is not proposed has at least one execution phase; add one or mark the plan proposed.
+note: Planning rule PLN-PHASE-01.
+rule:
+  kind: minus_metadata
+  inside: { matches: committed-doc }
+  not: { precedes: { stopBy: end, any: [{ matches: phase-section }, { has: { stopBy: end, matches: phase-section } }] } }

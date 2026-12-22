@@ -1,0 +1,7 @@
+id: no-question-mark
+valid:
+  - "fn f(x: Result<u8, E>) -> Result<u8, E> { x.map(|v| v + 1) }"
+  - "#[test]\nfn test_f() { let r: Result<u8, u8> = Ok(1); r?; }"
+invalid:
+  - "fn f(x: Result<u8, E>) -> Result<u8, E> { let v = x?; Ok(v) }"
+  - "fn f(x: Option<u8>) -> Option<u8> { Some(x? + 1) }"

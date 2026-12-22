@@ -1,0 +1,11 @@
+id: no-unsafe
+language: rust
+severity: error
+message: Sustainable scientific software written in Rust forbids `unsafe`; use a safe API or crate instead.
+note: Praxis rule PRX-SAFE-01. The workspace also sets unsafe_code = "forbid"; this rule reports it before compilation.
+rule:
+  any:
+    - kind: unsafe_block
+    - { kind: function_modifiers, regex: '\bunsafe\b' }
+    - { kind: impl_item, regex: '^(\s*pub(\([^)]*\))?\s+)?unsafe\s+impl\b' }
+    - { kind: trait_item, regex: '^(\s*pub(\([^)]*\))?\s+)?unsafe\s+trait\b' }

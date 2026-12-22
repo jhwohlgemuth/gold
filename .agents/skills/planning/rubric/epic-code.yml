@@ -1,0 +1,14 @@
+id: epic-code
+language: md
+severity: error
+message: An Epic declares a `code` of `E-` and two to six uppercase letters; executable plans declare none.
+note: Planning rule PLN-EPIC-02. Uniqueness across the wiki is PLN-EPIC-04.
+rule:
+  kind: minus_metadata
+  any:
+    - all:
+        - inside: { matches: epic-doc }
+        - not: { regex: '(?m)^code:\s*"?E-[A-Z]{2,6}"?\s*$' }
+    - all:
+        - inside: { matches: phased-doc }
+        - regex: '(?m)^code:'

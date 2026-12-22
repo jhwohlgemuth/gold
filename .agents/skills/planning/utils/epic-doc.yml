@@ -1,0 +1,5 @@
+id: epic-doc
+language: md
+rule:
+  matches: plan-doc
+  has: { kind: minus_metadata, regex: '(?m)^execution:\s*"?coordination"?\s*$' }

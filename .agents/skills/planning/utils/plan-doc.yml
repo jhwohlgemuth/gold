@@ -1,0 +1,5 @@
+id: plan-doc
+language: md
+rule:
+  kind: document
+  has: { kind: minus_metadata, regex: '(?m)^type:\s*"?(Plan|Epic)"?\s*$' }

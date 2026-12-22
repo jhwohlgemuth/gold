@@ -1,0 +1,19 @@
+{
+  "scope": "crates/",
+  "tool": "@ast-grep/cli 0.51.4",
+  "counts": {
+    "dedicated-test-submodule-layout": 72,
+    "err-arm-last": 191,
+    "exit-code-literal": 1,
+    "inline-test-module": 19,
+    "no-bare-unwrap": 44,
+    "no-early-return": 101,
+    "no-println": 110,
+    "no-question-mark": 127,
+    "no-unsafe": 0,
+    "no-wrapper-fn": 69,
+    "one-line-conditions": 1919,
+    "prefer-impl-method": 88,
+    "test-module-last": 2
+  }
+}

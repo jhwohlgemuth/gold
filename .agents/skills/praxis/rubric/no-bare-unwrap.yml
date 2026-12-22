@@ -1,0 +1,12 @@
+id: no-bare-unwrap
+language: rust
+severity: warning
+message: Replace this bare `.unwrap()` with a fallback, a combinator or pattern matching.
+note: Praxis rule PRX-ERR-02. Tests may unwrap. See the Errors section of praxis references/rust.md for the preferred strategies.
+rule:
+  kind: call_expression
+  all:
+    - has: { field: function, kind: field_expression, has: { field: field, regex: '^unwrap$' } }
+    - has: { field: arguments, regex: '^\(\s*\)$' }
+    - not: { matches: in-test }
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**', '**/build.rs']

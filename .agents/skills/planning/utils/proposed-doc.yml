@@ -1,0 +1,5 @@
+id: proposed-doc
+language: md
+rule:
+  matches: phased-doc
+  has: { kind: minus_metadata, regex: '(?m)^status:\s*"?proposed"?\s*$' }

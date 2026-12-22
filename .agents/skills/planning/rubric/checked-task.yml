@@ -1,0 +1,8 @@
+id: checked-task
+language: md
+severity: error
+message: Remove completed checklist items; record durable evidence instead.
+note: Planning rule PLN-PRUNE-01.
+rule:
+  kind: task_list_marker_checked
+  inside: { matches: plan-doc, stopBy: end }

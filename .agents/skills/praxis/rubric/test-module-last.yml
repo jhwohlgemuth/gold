@@ -1,0 +1,15 @@
+id: test-module-last
+language: rust
+severity: warning
+message: Declare `#[cfg(test)] mod tests;` as the last item of the module.
+note: Praxis rule PRX-SORT-07.
+rule:
+  kind: mod_item
+  has: { field: name, regex: '^tests$' }
+  follows:
+    kind: attribute_item
+    regex: 'cfg\(test\)'
+    stopBy: { not: { any: [{ kind: attribute_item }, { kind: line_comment }, { kind: block_comment }] } }
+  precedes:
+    stopBy: end
+    not: { any: [{ kind: line_comment }, { kind: block_comment }] }

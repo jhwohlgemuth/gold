@@ -1,0 +1,17 @@
+id: epic-shape
+language: md
+severity: error
+message: An Epic uses coordination execution and has no execution phases or phase budget.
+note: Planning rule PLN-EPIC-01.
+rule:
+  any:
+    - kind: minus_metadata
+      inside: { matches: plan-doc }
+      regex: '(?m)^type:\s*"?Epic"?\s*$'
+      not: { regex: '(?m)^execution:\s*"?coordination"?\s*$' }
+    - kind: minus_metadata
+      inside: { matches: epic-doc }
+      regex: '(?m)^phase_budget_hours:'
+    - kind: atx_heading
+      regex: '^# Execution phases\s*$'
+      inside: { matches: epic-doc, stopBy: end }

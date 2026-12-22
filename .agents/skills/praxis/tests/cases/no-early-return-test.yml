@@ -1,0 +1,11 @@
+id: no-early-return
+valid:
+  - "fn f(x: u8) -> u8 { return x; }"
+  - "fn f(x: u8) -> u8 { let y = x; return y }"
+  - "fn f(x: u8) -> u8 { if x > 1 { 0 } else { x } }"
+invalid:
+  - "fn f(x: u8) -> u8 { if x > 1 { return 0; } x }"
+  - "fn f(x: Option<u8>) -> u8 { let Some(v) = x else { return 0 }; v }"
+  - "fn f() { let g = |x: u8| { if x > 0 { return 1; } 2 }; }"
+  - "fn f(xs: &[u8]) -> u8 { xs.iter().map(|x| { let g = || { if *x > 1 { return 0; } 1 }; g() }).sum() }"
+  - "fn f(xs: &[u8]) -> u8 { for x in xs { if *x == 0 { return 0; } } 1 }"

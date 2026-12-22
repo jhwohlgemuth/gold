@@ -1,0 +1,14 @@
+id: err-arm-last
+language: rust
+severity: warning
+message: Put `Err` arms after every other arm except a final wildcard.
+note: Praxis rule PRX-FLOW-03. Keep several Err arms in their current relative order so error precedence is unchanged.
+rule:
+  matches: err-arm
+  precedes:
+    kind: match_arm
+    stopBy: end
+    not:
+      any:
+        - matches: err-arm
+        - has: { field: pattern, regex: '^\|?\s*_$' }

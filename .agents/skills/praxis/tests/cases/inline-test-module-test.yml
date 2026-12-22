@@ -1,0 +1,9 @@
+id: inline-test-module
+valid:
+  - "#[cfg(test)]\nmod tests;"
+  - "#[cfg(test)]\nmod tests {}"
+  - "mod helpers {\n    fn help() {}\n}"
+invalid:
+  - "#[cfg(test)]\nmod tests {\n    #[test]\n    fn test_ok() {}\n}"
+  - "#[cfg(test)]\nmod inline_tests {\n    use super::*;\n    fn helper() {}\n}"
+  - "#[cfg(test)]\n#[allow(dead_code)]\n// Inline tests.\nmod tests {\n    fn test_ok() {}\n}"

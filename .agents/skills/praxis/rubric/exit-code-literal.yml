@@ -1,0 +1,11 @@
+id: exit-code-literal
+language: rust
+severity: warning
+message: Use a named `exitcode` constant instead of a literal exit code.
+note: Praxis rule PRX-RUST-06. For example exitcode::OK, exitcode::USAGE or exitcode::SOFTWARE.
+rule:
+  kind: call_expression
+  all:
+    - has: { field: function, regex: '(^|::)exit$' }
+    - has: { field: arguments, regex: '^\(\s*-?\d+\s*\)$' }
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**']

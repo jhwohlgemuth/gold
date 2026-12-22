@@ -1,0 +1,43 @@
+scale = 1
+fontscale = 1.1
+color = 0x183C43
+P: box "Proposed" bold "Declared by the plan" wid 1.7in ht 0.75in rad 0.08in fill 0xFFF4D6 thickness 0
+PL: box "Planned" bold "Every phase planned" same fill 0xE8F1FB at P+(2.6in,0)
+R: box "Ready" bold "A phase can start" same fill 0xE8F1FB at PL+(2.6in,0)
+I: box "In progress" bold "A phase has started" same fill 0xE8F1FB at R+(2.6in,0)
+W: box "Waiting" bold "On validation" same fill 0xE8F1FB at I+(2.6in,0)
+B: box "Blocked" bold "Prerequisite missing" same fill 0xE8F1FB at PL+(0,-1.6in)
+X: box "Retired" bold "The plan is deleted" same fill 0xE7F3E9 at W+(0,-1.6in)
+arrow from P.e to PL.w thick color 0x00662C
+text "promote" small above at 1/2 way between P.e and PL.w
+arrow from PL.e to R.w thick color 0x00662C
+text "make ready" small above at 1/2 way between PL.e and R.w
+arrow from R.e+(0,0.14in) to I.w+(0,0.14in) thick color 0x00662C
+text "start" small above at 1/2 way between R.e and I.w
+arrow from I.w+(0,-0.14in) to R.e+(0,-0.14in) color 0x506A70
+text "stop" small below at 1/2 way between R.e and I.w
+arrow from I.e to W.w thick color 0x00662C
+text "submit" small above at 1/2 way between I.e and W.w
+arrow from PL.s+(-0.35in,0) to B.n+(-0.35in,0.12in) color 0x506A70
+text "block" small rjust at PL.s+(-0.45in,-0.4in)
+arrow from B.n+(0.35in,0.12in) to PL.s+(0.35in,0) color 0x506A70
+text "unblock" small ljust at PL.s+(0.45in,-0.4in)
+arrow from B.e to (R.x,B.y) then to R.s thick color 0x00662C
+text "make ready" small above at (B.e.x+0.8in,B.y)
+arrow from I.s to (I.x,X.y) then to X.w thick color 0x00662C
+text "complete the last phase" small above at ((I.x+X.w.x)/2,X.y)
+arrow from W.s to X.n+(0,0.12in) thick color 0x00662C
+text "complete the" small ljust "last phase" small ljust at (W.x+0.08in,(W.s.y+X.n.y)/2+0.06in)
+Back: line from PL.n+(0,0.12in) up 0.45in color 0x506A70 dashed
+arrow from Back.end to (P.x,Back.end.y) then to P.n+(0,0.12in) color 0x506A70 dashed
+text "shelve" small above at ((P.x+PL.x)/2,Back.end.y)
+Down: line from P.s down 2.55in color 0x506A70 dashed
+arrow from Down.end to (X.x,Down.end.y) then to X.s color 0x506A70 dashed
+text "withdraw" small above at ((P.x+X.x)/2,Down.end.y)
+box "PROPOSAL" bold small wid 1.05in ht 0.24in rad 0.06in fill 0x805A0B color 0xFFFFFF thickness 0 at P.n
+box "COMMITTED" bold small wid 1.2in ht 0.24in rad 0.06in fill 0x205795 color 0xFFFFFF thickness 0 at PL.n
+box "COMMITTED" bold small wid 1.2in ht 0.24in rad 0.06in fill 0x205795 color 0xFFFFFF thickness 0 at R.n
+box "COMMITTED" bold small wid 1.2in ht 0.24in rad 0.06in fill 0x205795 color 0xFFFFFF thickness 0 at I.n
+box "COMMITTED" bold small wid 1.2in ht 0.24in rad 0.06in fill 0x205795 color 0xFFFFFF thickness 0 at W.n
+box "COMMITTED" bold small wid 1.2in ht 0.24in rad 0.06in fill 0x205795 color 0xFFFFFF thickness 0 at B.n
+box "RETIRED" bold small wid 1.0in ht 0.24in rad 0.06in fill 0x00662C color 0xFFFFFF thickness 0 at X.n

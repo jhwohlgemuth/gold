@@ -1,0 +1,7 @@
+id: no-println
+valid:
+  - "fn f() { info!(\"status\"); }"
+  - "#[test]\nfn test_f() { println!(\"x\"); }"
+invalid:
+  - "fn f() { println!(\"status\"); }"
+  - "fn f(x: u8) { dbg!(x); }"

@@ -1,0 +1,7 @@
+id: err-arm-last
+valid:
+  - "fn f(r: Result<u8, u8>) -> u8 { match r { | Ok(v) => v, | Err(1) => 1, | Err(e) => e } }"
+  - "fn f(r: Result<u8, u8>) -> u8 { match r { | Err(1) => 1, | _ => 0 } }"
+invalid:
+  - "fn f(r: Result<u8, u8>) -> u8 { match r { | Err(e) => e, | Ok(v) => v } }"
+  - "fn f(r: Result<u8, u8>) -> u8 { match r { | Result::Err(e) if e > 1 => e, | Ok(v) => v, | _ => 0 } }"

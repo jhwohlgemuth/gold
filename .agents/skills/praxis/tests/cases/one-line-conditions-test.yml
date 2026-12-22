@@ -1,0 +1,14 @@
+id: one-line-conditions
+valid:
+  - "fn f(a: bool, b: bool) -> u8 { if a && b { 1 } else { 0 } }"
+  - "fn f(a: Option<u8>) -> u8 {\n    match a {\n        | Some(2) => {\n            2\n        }\n        | _ => 0,\n    }\n}"
+  - "fn f(m: Mode) -> u8 {\n    match m {\n        | Mode::A\n        | Mode::B => 1,\n    }\n}"
+  - "fn f(a: Option<u8>) -> u8 {\n    match a {\n        | Some(x) => match x {\n            | 1 => 1,\n            | _ => 2,\n        },\n        | None => 0,\n    }\n}"
+invalid:
+  - "fn f(a: bool, b: bool) -> u8 {\n    if a\n        && b\n    {\n        1\n    } else {\n        0\n    }\n}"
+  - "fn f(a: bool) -> u8 {\n    while a\n        && b\n    {\n    }\n    0\n}"
+  - "fn f(a: Option<u8>) -> u8 {\n    match a\n        .map(|v| v + 1)\n    {\n        | _ => 0,\n    }\n}"
+  - "fn f(a: Option<u8>) -> u8 {\n    match a {\n        | Some(x)\n            if x > 3\n                && x < 9 => x,\n        | _ => 0,\n    }\n}"
+  - "fn f(a: Option<u8>) -> u8 {\n    match a {\n        | Some(3) =>\n            3,\n        | _ => 0,\n    }\n}"
+  - "fn f(a: Option<u8>) -> u8 {\n    match a {\n        | Some(x) => compute(\n            x,\n        ),\n        | _ => 0,\n    }\n}"
+  - "fn f(p: (Mode, u8)) -> u8 {\n    match p {\n        | (\n            Mode::A,\n            1,\n        ) => 1,\n        | _ => 0,\n    }\n}"

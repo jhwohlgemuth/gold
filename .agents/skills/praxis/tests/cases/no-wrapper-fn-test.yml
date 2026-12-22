@@ -1,0 +1,13 @@
+id: no-wrapper-fn
+valid:
+  - "fn f(x: u8) -> u8 { inner(x + 1) }"
+  - "fn f(xs: &[u8]) -> Vec<u8> { xs.iter().map(|x| x + 1).collect() }"
+  - "const fn f(x: u8) -> W { make(x) }"
+  - "impl From<u8> for W { fn from(x: u8) -> Self { make(x) } }"
+  - "#[wasm_bindgen]\npub fn f(x: u8) -> u8 { inner(x) }"
+  - "fn f(x: u8) -> u8 { log(x); inner(x) }"
+invalid:
+  - "fn f(x: u8) -> u8 { inner(x) }"
+  - "fn f(x: u8) -> u64 { inner(x).into() }"
+  - "fn f(x: &u8) -> u8 { crate::util::inner(x) }"
+  - "fn f(w: &W) -> u8 { w.compute() }"

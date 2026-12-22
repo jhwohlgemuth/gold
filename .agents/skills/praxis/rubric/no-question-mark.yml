@@ -1,0 +1,9 @@
+id: no-question-mark
+language: rust
+severity: error
+message: Handle this error explicitly instead of propagating it with `?`.
+note: Praxis rule PRX-ERR-01. Match on the Result or Option, or use a combinator such as map_err, and_then or unwrap_or_else.
+rule:
+  kind: try_expression
+  not: { matches: in-test }
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**']

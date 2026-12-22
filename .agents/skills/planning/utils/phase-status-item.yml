@@ -1,0 +1,6 @@
+id: phase-status-item
+language: md
+rule:
+  kind: list_item
+  regex: '^-\s+Status:'
+  inside: { matches: phase-section, stopBy: end }

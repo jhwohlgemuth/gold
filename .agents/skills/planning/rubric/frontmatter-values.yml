@@ -1,0 +1,12 @@
+id: frontmatter-values
+language: md
+severity: error
+message: Difficulty, impact and execution use allowed values.
+note: "Planning rule PLN-META-02. difficulty: low, medium, high, mixed or not-assessed; impact: low, medium, high, critical or not-assessed; execution: phased or coordination."
+rule:
+  kind: minus_metadata
+  inside: { matches: plan-doc }
+  any:
+    - all: [{ regex: '(?m)^difficulty:' }, { not: { regex: '(?m)^difficulty:\s*"?(low|medium|high|mixed|not-assessed)"?\s*$' } }]
+    - all: [{ regex: '(?m)^impact:' }, { not: { regex: '(?m)^impact:\s*"?(low|medium|high|critical|not-assessed)"?\s*$' } }]
+    - all: [{ regex: '(?m)^execution:' }, { not: { regex: '(?m)^execution:\s*"?(phased|coordination)"?\s*$' } }]

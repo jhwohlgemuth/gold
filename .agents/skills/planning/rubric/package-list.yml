@@ -1,0 +1,11 @@
+id: package-list
+language: md
+severity: error
+message: "`package` is a non-empty list."
+note: Planning rule PLN-META-03.
+rule:
+  kind: minus_metadata
+  inside: { matches: plan-doc }
+  any:
+    - regex: '(?m)^package:\s*\[\s*\]\s*$'
+    - all: [{ regex: '(?m)^package:\s*$' }, { not: { regex: '(?m)^package:\s*\n[ \t]+-\s+\S' } }]

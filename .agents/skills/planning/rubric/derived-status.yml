@@ -1,0 +1,29 @@
+id: derived-status
+language: md
+severity: error
+message: The plan status must equal the most urgent phase status (in-progress, ready, blocked, waiting-on-validation, planned).
+note: Planning rule PLN-STAT-03. The status field is a cache of the derived status; rewrite it with every phase status change.
+utils:
+  holds-in-progress: { precedes: { stopBy: end, any: [{ matches: phase-status-item, regex: '^-\s+Status:\s*in-progress\s*$' }, { has: { stopBy: end, matches: phase-status-item, regex: '^-\s+Status:\s*in-progress\s*$' } }] } }
+  holds-ready: { precedes: { stopBy: end, any: [{ matches: phase-status-item, regex: '^-\s+Status:\s*ready\s*$' }, { has: { stopBy: end, matches: phase-status-item, regex: '^-\s+Status:\s*ready\s*$' } }] } }
+  holds-blocked: { precedes: { stopBy: end, any: [{ matches: phase-status-item, regex: '^-\s+Status:\s*blocked\s*$' }, { has: { stopBy: end, matches: phase-status-item, regex: '^-\s+Status:\s*blocked\s*$' } }] } }
+  holds-waiting: { precedes: { stopBy: end, any: [{ matches: phase-status-item, regex: '^-\s+Status:\s*waiting-on-validation\s*$' }, { has: { stopBy: end, matches: phase-status-item, regex: '^-\s+Status:\s*waiting-on-validation\s*$' } }] } }
+rule:
+  kind: minus_metadata
+  inside: { matches: committed-doc }
+  any:
+    - all:
+        - regex: '(?m)^status:\s*"?in-progress"?\s*$'
+        - not: { matches: holds-in-progress }
+    - all:
+        - regex: '(?m)^status:\s*"?ready"?\s*$'
+        - any: [{ matches: holds-in-progress }, { not: { matches: holds-ready } }]
+    - all:
+        - regex: '(?m)^status:\s*"?blocked"?\s*$'
+        - any: [{ matches: holds-in-progress }, { matches: holds-ready }, { not: { matches: holds-blocked } }]
+    - all:
+        - regex: '(?m)^status:\s*"?waiting-on-validation"?\s*$'
+        - any: [{ matches: holds-in-progress }, { matches: holds-ready }, { matches: holds-blocked }, { not: { matches: holds-waiting } }]
+    - all:
+        - regex: '(?m)^status:\s*"?planned"?\s*$'
+        - any: [{ matches: holds-in-progress }, { matches: holds-ready }, { matches: holds-blocked }, { matches: holds-waiting }]

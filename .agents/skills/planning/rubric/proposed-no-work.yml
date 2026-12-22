@@ -1,0 +1,9 @@
+id: proposed-no-work
+language: md
+severity: error
+message: A proposed plan has no ready, in-progress or waiting phase; promote it to planned first.
+note: Planning rule PLN-STAT-04.
+rule:
+  matches: phase-status-item
+  regex: '^-\s+Status:\s*(in-progress|ready|waiting-on-validation)\s*$'
+  inside: { matches: proposed-doc, stopBy: end }

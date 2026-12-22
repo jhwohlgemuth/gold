@@ -1,0 +1,9 @@
+# Planning rubric: single-document PLN rules as ast-grep Markdown rules. Pinned runtime: @ast-grep/cli 0.51.4 (MIT),
+# the same pin as Praxis. Rule notes name their PLN-* IDs in references/rubric.md; cross-file rules live in
+# scripts/validate_wiki.py, which runs these rules and merges their findings.
+ruleDirs:
+  - rubric
+utilDirs:
+  - utils
+testConfigs:
+  - testDir: tests/rules

@@ -1,0 +1,29 @@
+id: one-line-conditions
+language: rust
+severity: warning
+message: Keep this condition, scrutinee, guard or match arm on one line; name an intermediate value instead.
+note: Praxis rule PRX-FLOW-02. A block-like arm body (`=> {`, match, if, loop, async) may continue below its arm, and a pattern made only of `|` alternatives may wrap. Keep lines within rustfmt's max_width = 150.
+utils:
+  block-like:
+    any: [{ kind: block }, { kind: match_expression }, { kind: if_expression }, { kind: loop_expression }, { kind: for_expression }, { kind: while_expression }, { kind: unsafe_block }, { kind: async_block }]
+  multiline-guard:
+    kind: match_pattern
+    has: { field: condition, regex: '\n' }
+  multiline-non-alternative-pattern:
+    kind: match_pattern
+    has:
+      nthChild: 1
+      regex: '\n'
+      not: { regex: '^[^\n]*(\r?\n[ \t]*\|[^\n]*)*$' }
+rule:
+  any:
+    - { kind: if_expression, has: { field: condition, regex: '\n' } }
+    - { kind: while_expression, has: { field: condition, regex: '\n' } }
+    - { kind: match_expression, has: { field: value, regex: '\n' } }
+    - matches: multiline-guard
+    - matches: multiline-non-alternative-pattern
+    - kind: match_arm
+      not: { has: { field: value, matches: block-like } }
+      any:
+        - has: { field: value, regex: '\n' }
+        - regex: '=>[ \t]*\r?\n'

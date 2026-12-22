@@ -1,0 +1,6 @@
+id: exit-code-literal
+valid:
+  - "fn f() { std::process::exit(exitcode::OK) }"
+invalid:
+  - "fn f() { std::process::exit(1) }"
+  - "fn f() { process::exit(0) }"

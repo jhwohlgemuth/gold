@@ -1,0 +1,9 @@
+id: no-unsafe
+valid:
+  - "fn f() { work() }"
+  - "fn unsafe_name() {}"
+invalid:
+  - "fn f() { unsafe { work() } }"
+  - "unsafe fn f() {}"
+  - "unsafe impl Send for W {}"
+  - "pub unsafe trait T {}"

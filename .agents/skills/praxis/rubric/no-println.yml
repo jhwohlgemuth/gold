@@ -1,0 +1,10 @@
+id: no-println
+language: rust
+severity: hint
+message: Report status with `Label::*()` and `tracing` instead of printing directly.
+note: Praxis rule PRX-OUT-01. Report-only; a command's own stdout output (for example JSON or completions) is a legitimate print.
+rule:
+  kind: macro_invocation
+  has: { field: macro, regex: '^(println|print|eprintln|eprint|dbg)$' }
+  not: { matches: in-test }
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**', '**/build.rs', '**/examples/**', 'xtask/**']

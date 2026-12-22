@@ -1,0 +1,8 @@
+# Praxis rubric: ast-grep rules. Pinned runtime: @ast-grep/cli 0.51.4 (MIT).
+# Rule IDs map to PRX-* entries in references/rubric.md.
+ruleDirs:
+  - rubric
+utilDirs:
+  - utils
+testConfigs:
+  - testDir: tests/cases

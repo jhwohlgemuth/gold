@@ -1,0 +1,9 @@
+id: phase-status
+language: md
+severity: error
+message: A phase status is `in-progress`, `ready`, `blocked`, `waiting-on-validation` or `planned`; `proposed` is a plan status only.
+note: Planning rule PLN-STAT-02.
+rule:
+  matches: phase-status-item
+  inside: { matches: phased-doc, stopBy: end }
+  not: { regex: '^-\s+Status:\s*(in-progress|ready|blocked|waiting-on-validation|planned)\s*$' }

@@ -1,0 +1,36 @@
+id: no-wrapper-fn
+language: rust
+severity: hint
+message: This function only forwards its arguments to another call; call the target directly unless the wrapper names a real boundary.
+note: "Praxis rule PRX-SHAPE-02. Report-only candidate; suppress a deliberate boundary with an ast-grep-ignore comment naming no-wrapper-fn."
+utils:
+  forwarding-call:
+    kind: call_expression
+    all:
+      - has:
+          field: function
+          any:
+            - kind: identifier
+            - kind: scoped_identifier
+            - { kind: field_expression, has: { field: value, regex: '^[a-z_][A-Za-z0-9_]*$' } }
+      - has: { field: arguments, regex: '^\(\s*(&\s*(mut\s+)?)?[a-z_][A-Za-z0-9_]*(\s*,\s*(&\s*(mut\s+)?)?[a-z_][A-Za-z0-9_]*)*\s*,?\s*\)$|^\(\s*\)$' }
+  forwarding-tail:
+    any:
+      - matches: forwarding-call
+      - kind: call_expression
+        all:
+          - has: { field: arguments, regex: '^\(\s*\)$' }
+          - has: { field: function, kind: field_expression, all: [{ has: { field: field, regex: '^into$' } }, { has: { field: value, matches: forwarding-call } }] }
+rule:
+  all:
+    - kind: function_item
+    - not: { matches: boundary-fn }
+    - not: { matches: in-test }
+    - not: { inside: { kind: impl_item, has: { field: trait, regex: '.' }, stopBy: end } }
+    - not: { has: { kind: function_modifiers, regex: '\bconst\b' } }
+    - has:
+        field: body
+        kind: block
+        regex: '^\{[^;]*\}$'
+        has: { matches: forwarding-tail }
+ignores: ['**/crates/*/tests/**', '**/src/**/tests/**', '**/tests.rs', '**/benches/**']
