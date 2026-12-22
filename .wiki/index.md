@@ -1,10 +1,25 @@
 # Gold planning portfolio
 
-This portfolio contains 2 executable plans. Baseline `ea79e7f` was clean after merging PR #9; architecture changes were already committed in `4235e12`. The current execution handoff is tracked in [progress.md](../progress.md). Browser credential requirements are implemented in service configuration and documented in README; required CI checks are enforced by the GitHub main ruleset and documented in CONTRIBUTING. Entry-link and build-target repairs are preserved in README, ARCHITECTURE, and the release agent configuration.
+This portfolio contains 2 executable plans.
 
-| Rank | Plan | Impact | Readiness | Remaining outcome |
-|---|---|---|---|---|
-| 1 | [Package the Rust midas CLI](features/midas-cli.md) | high | ready after exact write-set clarification | Install the Rust command in Terminal images, then retire the shell script |
-| 2 | [Verify image architecture builds](features/image-build-matrix.md) | high | remote builders available; select explicit contexts | Establish terminal, notebook, and Gold build and smoke evidence |
+| Order | Plan | Status | Impact | Remaining outcome |
+| ---: | --- | --- | --- | --- |
+| 1 | [Replace midas with a Gold Rust CLI](features/midas-cli.md) | ready | high | Install the Rust command in Terminal images, then retire the shell script |
+| 2 | [Verify image architecture builds](features/image-build-matrix.md) | ready | high | Establish Terminal, Notebook, and Gold build and smoke evidence |
 
-The [feature index](features/index.md) is the nearest index. [Dependency network](plan-network.md) records actual gates, and [execution lanes](parallel-execution.md) records write collisions. After any wiki edit, run `python3 .agents/skills/planning/scripts/validate_wiki.py .`.
+## Portfolio review
+
+- Last full review: 2026-12-22 at `98d26d8`, against planning rubric version 2.
+- Evidence scope: both plans, the Dockerfiles, Makefile, provisioning scripts, `tools/midas` checks, local Docker contexts, and `my-shell-setup` at `a37773f`. No image was built. Live GitHub state was not checked because `gh` authentication failed.
+- Unresolved blocker: no reachable arm64 Docker host is confirmed. This blocks MID-04 and IM-04 and, through them, MID-03 and IM-06.
+
+### Top 10 priorities
+
+| Rank | Plan | Next phase | Primary lock |
+| ---: | --- | --- | --- |
+| **1** | [Replace midas with a Gold Rust CLI](features/midas-cli.md) | MID-02 (ready) | Terminal image build |
+| **2** | [Verify image architecture builds](features/image-build-matrix.md) | IM-01 (ready) | image build verification |
+
+## Guides
+
+The [feature index](features/index.md) is the nearest index. The [dependency network](plan-network.md) records actual gates, [execution lanes](parallel-execution.md) record write collisions, and the [progress note](progress.md) holds the latest execution handoff. After any wiki edit, run `python3 .agents/skills/planning/scripts/validate_wiki.py .`.
