@@ -1,11 +1,12 @@
 # Gold planning portfolio
 
-This portfolio contains 2 executable plans.
+This portfolio contains 3 executable plans.
 
 | Order | Plan | Status | Impact | Remaining outcome |
 | ---: | --- | --- | --- | --- |
 | 1 | [Make Gold a one-command local application with midas](features/midas-cli.md) | ready | high | Ship a host helper that sets up and runs Gold, and replace the shell command in images |
 | 2 | [Verify image architecture builds](features/image-build-matrix.md) | ready | high | Establish Terminal, Notebook, and Gold build and smoke evidence |
+| 3 | [Publish a root variant of the Notebook image](features/notebook-root-image.md) | ready | medium | Add separately tagged root Notebook images; nonroot stays the default |
 
 ## Portfolio review
 
@@ -21,6 +22,7 @@ This portfolio contains 2 executable plans.
 | ---: | --- | --- | --- |
 | **1** | [Make Gold a one-command local application with midas](features/midas-cli.md) | MID-02 (ready) | Terminal image build |
 | **2** | [Verify image architecture builds](features/image-build-matrix.md) | IM-01 (ready) | image build verification |
+| **3** | [Publish a root variant of the Notebook image](features/notebook-root-image.md) | NR-01 (ready) | Notebook image services |
 
 ## Guides
 
