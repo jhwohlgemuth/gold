@@ -48,6 +48,14 @@ rules:
       - action: push_image
         image: notebook
 
+  - name: Build Root Notebook Image
+    when:
+      - event_type: workflow_dispatch
+      - input: build_notebook_root
+    then:
+      - action: run_make_target
+        target: notebook-root-image
+
   - name: Build Gold Image
     when:
       - event_type: workflow_dispatch

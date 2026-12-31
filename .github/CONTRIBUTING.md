@@ -53,7 +53,7 @@ The [Validate workflow](workflows/validate.yml) runs on every pull request and s
 | Exact status check name | Validation |
 | --- | --- |
 | `Shell validation` | shfmt and ShellCheck for provision scripts and the code-server run/finish scripts |
-| `Dockerfile validation` | Hadolint for all three Dockerfiles; warnings and errors fail, informational diagnostics remain visible |
+| `Dockerfile validation` | Hadolint for all four Dockerfiles; warnings and errors fail, informational diagnostics remain visible |
 | `Configuration validation` | Checkov; policy failures and configuration parse errors fail, overriding the local soft-fail setting |
 
 These are the job/check names, not the workflow name `Validate`. They passed on PR #7 in [run 43133232599](https://github.com/jhwohlgemuth/gold/actions/runs/43133232599). After pushing a fix, inspect the checks for the latest PR commit. Keep this table and the required-check configuration synchronized when renaming workflow jobs.

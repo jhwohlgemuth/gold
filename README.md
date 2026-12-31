@@ -86,6 +86,21 @@ docker run --rm -it --entrypoint /home/nonroot/miniconda3/bin/python \
 
 Export the result as `JUPYTER_PASSWORD_HASH` and pass it with `--env JUPYTER_PASSWORD_HASH` in place of `--env JUPYTER_PASSWORD`.
 
+### Running Notebook as root
+
+Images run as `nonroot` by default. When a container needs root for its shell and services, use a Notebook tag that ends in `-root`:
+
+```shell
+docker run -it \
+    --env CODE_SERVER_PASSWORD \
+    --env JUPYTER_PASSWORD \
+    -p 1337:1337 \
+    -p 13337:13337 \
+    ghcr.io/jhwohlgemuth/notebook:latest-root
+```
+
+Settings and tools stay in `/home/nonroot`, and `HOME` points there. Anyone who logs in to code-server or Jupyter gets a root shell in the container, and files written to mounted folders are owned by root. Use this variant only when you need it.
+
 ## Lean MCP Service
 
 Gold runs the Lean LSP MCP server as an s6 service alongside code-server, Jupyter, Marimo and Verdaccio (migrated from Goldsmith's `mcp-lean` sidecar).
@@ -110,6 +125,7 @@ Run these targets from the repository root with Docker available. See the [build
 ```shell
 make gold-image-amd64       # Builds Terminal, Notebook, then Gold for amd64
 make notebook-image-arm64  # Builds Terminal, then Notebook for arm64
+make notebook-root-image-amd64  # Builds Terminal, Notebook, then root Notebook for amd64
 ```
 
 These targets build local images without publishing them. Build paths exist for both architectures, but successful builds and startup checks must be verified on the selected builder before publishing.
