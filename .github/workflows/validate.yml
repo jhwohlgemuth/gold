@@ -78,7 +78,7 @@ jobs:
           chmod 0755 hadolint
       - name: Analyze Dockerfiles
         # Keep informational/style diagnostics visible; warnings and errors fail CI.
-        run: '"${RUNNER_TEMP}/hadolint" --failure-threshold warning Dockerfile Dockerfile.terminal Dockerfile.notebook'
+        run: '"${RUNNER_TEMP}/hadolint" --failure-threshold warning Dockerfile Dockerfile.terminal Dockerfile.notebook Dockerfile.notebook-root'
 
   configuration:
     name: Configuration validation

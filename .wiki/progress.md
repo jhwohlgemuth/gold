@@ -1,3 +1,9 @@
+# Implementation — root Notebook image (NR-01)
+
+- Plan: [root Notebook image](features/notebook-root-image.md); active phase: none; state: NR-01 complete, NR-02 waiting for IM-02.
+- Verified state: Hadolint 2.15.1, ShellCheck 0.11.0, and Checkov 3.2.471 pass as CI runs them; `make --dry-run` shows the expected tags; the root image starts on a stand-in base, as the plan records.
+- Next action: after IM-02 passes, run NR-02 on the same host.
+
 # Implementation — required-check enforcement (CI-03)
 
 - Plan: retired; active phase: none; state: complete.

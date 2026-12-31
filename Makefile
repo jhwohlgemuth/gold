@@ -4,24 +4,19 @@ include .env
 
 prepare: convert lint check update-mamba-version
 images: images-amd64 images-arm64
-images-amd64: prepare terminal-image-amd64 notebook-image-amd64 gold-image-amd64
-images-arm64: prepare notebook-image-arm64
+images-amd64: prepare terminal-image-amd64 notebook-image-amd64 notebook-root-image-amd64 gold-image-amd64
+images-arm64: prepare notebook-image-arm64 notebook-root-image-arm64
 images-ornl: prepare
 	@for image in $(IMAGES) ; do \
 		$(MAKE) --no-print-directory $$image-image-ornl; \
 	done
 push-all:
 	@for image in $(IMAGES) ; do \
-		$(MAKE) IMAGE=$$image --no-print-directory push-image; \
+		$(MAKE) --no-print-directory push-$$image; \
 	done
 push-all-ornl:
 	@for image in $(IMAGES) ; do \
-		$(MAKE) \
-			IMAGE=$$image \
-			BUILD_REGISTRY=${REGISTRY_ORNL} \
-			BUILD_PROJECT=${HARBOR_PROJECT} \
-			--no-print-directory \
-			push-image; \
+		$(MAKE) --no-print-directory push-$$image-ornl; \
 	done
 changelog:
 	@git-cliff --output CHANGELOG.md --github-token ${GITHUB_TOKEN}
@@ -64,10 +59,16 @@ terminal-image-arm64:
 	@$(MAKE) IMAGE=terminal BUILD_PLATFORM=linux/arm64 --no-print-directory build-image
 notebook-image-arm64: terminal-image-arm64
 	@$(MAKE) IMAGE=notebook BUILD_PLATFORM=linux/arm64 --no-print-directory build-image
+notebook-root-image-amd64: notebook-image-amd64
+	@$(MAKE) IMAGE=notebook DOCKERFILE=./Dockerfile.notebook-root TAG_SUFFIX=-root BUILD_PLATFORM=linux/amd64 --no-print-directory build-image
+notebook-root-image-arm64: notebook-image-arm64
+	@$(MAKE) IMAGE=notebook DOCKERFILE=./Dockerfile.notebook-root TAG_SUFFIX=-root BUILD_PLATFORM=linux/arm64 --no-print-directory build-image
 terminal-image:
 	@docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=$(VERSION) --file Dockerfile.terminal --tag ${REGISTRY}/${GITHUB_ACTOR}/terminal:$(VERSION) --push .
 notebook-image:
 	@docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=$(VERSION) --file Dockerfile.notebook --tag ${REGISTRY}/${GITHUB_ACTOR}/notebook:$(VERSION) --push .
+notebook-root-image:
+	@docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=$(VERSION) --file Dockerfile.notebook-root --tag ${REGISTRY}/${GITHUB_ACTOR}/notebook:$(VERSION)-root --push .
 gold-image-ornl:
 	@$(MAKE) \
 		IMAGE=gold \
@@ -90,6 +91,15 @@ notebook-image-ornl:
 		BUILD_PROJECT=${HARBOR_PROJECT} \
 		--no-print-directory \
 		build-image
+notebook-root-image-ornl:
+	@$(MAKE) \
+		IMAGE=notebook \
+		DOCKERFILE=./Dockerfile.notebook-root \
+		TAG_SUFFIX=-root \
+		BUILD_REGISTRY=${REGISTRY_ORNL} \
+		BUILD_PROJECT=${HARBOR_PROJECT} \
+		--no-print-directory \
+		build-image
 #
 # Push tasks
 #
@@ -99,6 +109,8 @@ push-terminal:
 	@$(MAKE) IMAGE=terminal --no-print-directory push-image
 push-notebook:
 	@$(MAKE) IMAGE=notebook --no-print-directory push-image
+push-notebook-root:
+	@$(MAKE) IMAGE=notebook TAG_SUFFIX=-root --no-print-directory push-image
 push-gold-ornl:
 	@$(MAKE) \
 		IMAGE=gold \
@@ -120,6 +132,14 @@ push-notebook-ornl:
 		BUILD_PROJECT=${HARBOR_PROJECT} \
 		--no-print-directory \
 		push-image
+push-notebook-root-ornl:
+	@$(MAKE) \
+		IMAGE=notebook \
+		TAG_SUFFIX=-root \
+		BUILD_REGISTRY=${REGISTRY_ORNL} \
+		BUILD_PROJECT=${HARBOR_PROJECT} \
+		--no-print-directory \
+		push-image
 #
 # Parameterized tasks
 #
@@ -127,18 +147,19 @@ DOCKERFILE ?= ./Dockerfile.${IMAGE}
 BUILD_REGISTRY ?= ${REGISTRY}
 BUILD_PROJECT ?= ${GITHUB_ACTOR}
 BUILD_PLATFORM ?= linux/amd64
+TAG_SUFFIX ?=
 build-image:
 	@docker build \
 		--platform ${BUILD_PLATFORM} \
 		--no-cache \
 		--build-arg VERSION=$(VERSION) \
 		--file ${DOCKERFILE} \
-		--tag ${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:$(VERSION) \
+		--tag ${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:$(VERSION)${TAG_SUFFIX} \
 		.
-	@docker tag ${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:$(VERSION) ${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:latest
+	@docker tag ${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:$(VERSION)${TAG_SUFFIX} ${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:latest${TAG_SUFFIX}
 push-image:
-	@docker push "${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:${VERSION}"
-	@docker push "${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}"
+	@docker push "${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:${VERSION}${TAG_SUFFIX}"
+	@docker push "${BUILD_REGISTRY}/${BUILD_PROJECT}/${IMAGE}:latest${TAG_SUFFIX}"
 
 #
 # Build variables
@@ -146,6 +167,7 @@ push-image:
 IMAGES = \
 	terminal \
 	notebook \
+	notebook-root \
 	gold
 FILES = \
 	./.shellcheckrc \
@@ -189,6 +211,10 @@ SCRIPTS = \
 	notebook-image-arm64 \
 	notebook-image \
 	notebook-image-ornl \
+	notebook-root-image \
+	notebook-root-image-amd64 \
+	notebook-root-image-arm64 \
+	notebook-root-image-ornl \
 	prepare \
 	push-all \
 	push-all-ornl \
@@ -197,6 +223,8 @@ SCRIPTS = \
 	push-image \
 	push-notebook \
 	push-notebook-ornl \
+	push-notebook-root \
+	push-notebook-root-ornl \
 	push-terminal \
 	push-terminal-ornl \
 	terminal-image-amd64 \

@@ -1,0 +1,23 @@
+ARG VERSION=latest
+FROM ghcr.io/jhwohlgemuth/notebook:$VERSION
+#
+# %labels
+#
+LABEL author="Jason Wohlgemuth"
+LABEL org.opencontainers.image.source=https://github.com/jhwohlgemuth/gold
+LABEL org.opencontainers.image.description="Notebook environment (code-server and JupyterLab server) that runs as root"
+LABEL org.opencontainers.image.licenses=MIT
+#
+# %environment
+#
+# Tools, settings, and certificates stay where the Notebook image installed them.
+# Without this, Docker sets HOME to /root and the services cannot find them.
+ENV HOME=/home/nonroot
+#
+# %runscript
+#
+# checkov:skip=CKV_DOCKER_8:Running as root is the purpose of this opt-in image; the default Notebook image is nonroot
+# hadolint ignore=DL3002
+USER root
+HEALTHCHECK --interval=5m --timeout=30s --start-period=10s --retries=3 \
+    CMD ["/bin/bash", "-c", "/healthcheck"]

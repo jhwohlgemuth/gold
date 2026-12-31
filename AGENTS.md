@@ -7,7 +7,7 @@ This document describes the GitHub Agents used in the Gold project for automatio
 **Gold** is a containerized environment for working on provably correct software and more. The project maintains three Docker images with the following dependency structure:
 
 - **Terminal** (`ghcr.io/jhwohlgemuth/terminal`) - Core image with system dependencies
-- **Notebook** (`ghcr.io/jhwohlgemuth/notebook`) - Terminal + Jupyter, code-server, and Verdaccio services  
+- **Notebook** (`ghcr.io/jhwohlgemuth/notebook`) - Terminal + Jupyter, code-server, and Verdaccio services; also tagged with a `-root` suffix for a variant that runs as root
 - **Gold** (`ghcr.io/jhwohlgemuth/gold`) - Notebook + Rust, WebAssembly, proof assistants, and correctness tools
 
 **Key Capabilities:**
@@ -154,20 +154,24 @@ The Gold project uses GNU Make for common development tasks. The Makefile includ
 - `make lint` - Validate Dockerfiles and YAML configuration (hadolint, yamllint)
 
 **Image Building:**
-- `make images` - Build all images (terminal, notebook, gold)
+- `make images` - Build all images (terminal, notebook, root notebook, gold)
 - `make terminal-image-amd64` - Build the Terminal amd64 image
 - `make notebook-image-amd64` - Build the Notebook amd64 image
+- `make notebook-root-image-amd64` - Build the root Notebook amd64 image
 - `make gold-image-amd64` - Build the Gold amd64 image
 - `make terminal-image-arm64` - Build the Terminal arm64 image
 - `make notebook-image-arm64` - Build Terminal and Notebook arm64 images
-- `make images-arm64` - Build the Terminal and Notebook arm64 images
+- `make notebook-root-image-arm64` - Build Terminal, Notebook, and root Notebook arm64 images
+- `make images-arm64` - Build the Terminal, Notebook, and root Notebook arm64 images
 - `make terminal-image` - Build and publish the multiarch Terminal image
 - `make notebook-image` - Build and publish the multiarch Notebook image
+- `make notebook-root-image` - Build and publish the multiarch root Notebook image
 
 **Publishing:**
 - `make push-all` - Push all images to container registry
 - `make push-terminal` - Push Terminal image
 - `make push-notebook` - Push Notebook image
+- `make push-notebook-root` - Push root Notebook image
 - `make push-gold` - Push Gold image
 
 **Documentation:**
